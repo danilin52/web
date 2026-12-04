@@ -1,0 +1,34 @@
+@startuml lab1
+skinparam classAttributeIconSize 0
+
+abstract class AbstractUser {
+  + showInfo(): void
+}
+
+class User {
+  + static int $count
+  + string $name
+  + string $login
+  - string $password
+  + __construct(name, login, password)
+  + __destruct()
+  + showInfo(): void
+}
+
+class SuperUser {
+  + static int $count
+  + string $role
+  + __construct(name, login, password, role)
+  + showInfo(): void
+  + getInfo(): array
+}
+
+interface SuperUserInterface {
+  + getInfo(): array
+}
+
+AbstractUser <|-- User
+User <|-- SuperUser
+SuperUserInterface <|.. SuperUser
+
+@enduml

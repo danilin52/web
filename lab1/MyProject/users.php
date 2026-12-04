@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use MyProject\Classes\User;
 use MyProject\Classes\SuperUser;
 
