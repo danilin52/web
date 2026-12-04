@@ -1,0 +1,11 @@
+<IfModule mod_authz_core.c>
+    <Files "news.db">
+        Require all denied
+    </Files>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <Files "news.db">
+        Order allow,deny
+        Deny from all
+    </Files>
+</IfModule>

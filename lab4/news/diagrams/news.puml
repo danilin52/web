@@ -1,0 +1,84 @@
+@startuml
+skinparam dpi 130
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam linetype ortho
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+hide circle
+hide empty members
+
+title Диаграмма классов новостного приложения (ЛР №4)
+
+interface INewsDB {
+  + saveNews(title, category, description, source): bool
+  + getNews(): array
+  + deleteNews(id): bool
+}
+
+interface IteratorAggregate {
+  + getIterator(): Traversable
+}
+
+interface Iterator {
+  + current(): mixed
+  + key(): mixed
+  + next(): void
+  + rewind(): void
+  + valid(): bool
+}
+
+class ArrayIterator {
+  + __construct(array: array)
+  + current(): mixed
+  + key(): mixed
+  + next(): void
+  + rewind(): void
+  + valid(): bool
+}
+
+class NewsDB {
+  + {static} DB_NAME = "news.db"
+  - _db: SQLite3
+  - items: array = []
+  + __construct()
+  + __destruct()
+  # getDb(): SQLite3
+  + getIterator(): ArrayIterator
+  - getCategories(): void
+  + saveNews(title, category, description, source): bool
+  + getNews(): array
+  + deleteNews(id): bool
+  - schemaExists(): bool
+  - createSchema(): void
+}
+
+class SQLite3 {
+  + query(sql): SQLite3Result
+  + prepare(sql): SQLite3Stmt
+  + exec(sql): bool
+  + changes(): int
+  + close(): bool
+}
+
+class SQLite3Stmt {
+  + bindValue(name, value, type): bool
+  + execute(): SQLite3Result
+  + close(): bool
+}
+
+class SQLite3Result {
+  + fetchArray(mode): array
+  + finalize(): bool
+}
+
+INewsDB <|.. NewsDB : реализует
+IteratorAggregate <|.. NewsDB : реализует
+NewsDB --> ArrayIterator : создаёт
+IteratorAggregate ..> Iterator : возвращает
+ArrayIterator ..|> Iterator : реализует
+NewsDB --> SQLite3 : использует
+SQLite3 --> SQLite3Stmt : создаёт
+SQLite3Stmt --> SQLite3Result : возвращает
+@enduml

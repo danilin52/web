@@ -1,0 +1,34 @@
+@startuml
+skinparam dpi 130
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+hide circle
+hide empty members
+
+title Диаграмма классов NumbersSquared
+
+interface Iterator {
+  + current(): mixed
+  + key(): mixed
+  + next(): void
+  + rewind(): void
+  + valid(): bool
+}
+
+class NumbersSquared {
+  - start: int
+  - end: int
+  - current: int
+  + __construct(start: int, end: int)
+  + rewind(): void
+  + valid(): bool
+  + next(): void
+  + key(): int
+  + current(): int
+}
+
+Iterator <|.. NumbersSquared : реализует
+@enduml
