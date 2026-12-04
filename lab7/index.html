@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторная работа №7 — Работа с библиотекой GD</title>
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f6fb;
+               color: #111827; margin: 0; padding: 40px 20px; }
+        .wrap { max-width: 900px; margin: 0 auto; background: #fff;
+                border: 1px solid #e5e7eb; border-radius: 14px; padding: 32px;
+                box-shadow: 0 10px 30px rgba(15,23,42,0.08); }
+        h1 { font-size: 24px; margin: 0 0 6px; }
+        h2 { font-size: 18px; margin: 28px 0 10px; }
+        p.sub { color: #6b7280; margin: 0 0 8px; font-size: 14px; }
+        p { margin: 8px 0; }
+        a { color: #3b5bdb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        ul { margin: 8px 0; padding-left: 22px; }
+        li { margin: 5px 0; }
+        code { background: #f1f5f9; border-radius: 4px; padding: 1px 5px; }
+        .note { background: #f8faff; border: 1px solid #e5e7eb;
+                border-left: 4px solid #3b5bdb; border-radius: 10px;
+                padding: 14px 18px; font-size: 14px; }
+        .preview { margin-top: 14px; padding: 14px; border: 1px solid #e5e7eb;
+                   border-radius: 10px; background: #fbfcff; text-align: center; }
+        .preview img { border-radius: 8px; }
+        .footer { margin-top: 32px; padding-top: 16px;
+                  border-top: 1px solid #e5e7eb; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Лабораторная работа №7</h1>
+    <p class="sub">Работа с библиотекой GD: капча на основе шумового изображения</p>
+
+    <p>При загрузке <code>registration.php</code> пользователю показывается картинка,
+       которую динамически формирует <code>noise-picture.php</code>. Поверх
+       <code>noise.jpg</code> посимвольно рисуется случайная строка: для каждого символа
+       выбираются случайные размер (18–30 пт), угол наклона, цвет и шрифт из папки
+       <code>fonts</code>. Результат отдаётся как JPEG с 50% сжатием.</p>
+
+    <div class="note">
+        Сгенерированная строка и токен сохраняются в пользовательской сессии.
+        <code>registration.php</code> сверяет введённый ответ с сохранённой строкой
+        и выводит сообщение после формы. Если картинка не была загружена
+        (показ изображений отключён), выводится отдельное предупреждение.
+    </div>
+
+    <h2>Приложение</h2>
+    <ul>
+        <li><a href="registration.php">Открыть форму регистрации</a></li>
+        <li><a href="noise-picture.php?t=demo">Посмотреть изображение с проверочной строкой</a></li>
+        <li><a href="https://github.com/danilin52/web/tree/main/lab7">Исходный код на GitHub</a></li>
+    </ul>
+
+    <h2>Что реализовано</h2>
+    <ul>
+        <li>создание изображения на основе <code>noise.jpg</code> через
+            <code>imagecreatefromjpeg()</code>;</li>
+        <li>генерация случайной строки из 5–6 символов;</li>
+        <li>отрисовка каждого символа циклом через <code>imagettftext()</code> с
+            случайным размером, углом наклона, цветом и шрифтом;</li>
+        <li>сохранение строки в <code>$_SESSION</code> и проверка ответа в
+            <code>registration.php</code>;</li>
+        <li>отдача результата как <code>image/jpeg</code> с качеством 50
+            (<code>imagejpeg($img, null, 50)</code>);</li>
+        <li>проверка, что картинка действительно загружалась (по токену в сессии),
+            и предупреждение при отключённых изображениях;</li>
+        <li>сообщения об успехе и ошибке выводятся под HTML-формой.</li>
+    </ul>
+
+    <h2>Пример изображения</h2>
+    <div class="preview">
+        <img src="noise-picture.php?t=preview" alt="Пример шумовой картинки с проверочной строкой"
+             width="210" height="39">
+        <p><small>Строка генерируется заново при каждой загрузке страницы.</small></p>
+    </div>
+
+    <p class="footer">
+        <a href="../">&larr; Все лабораторные работы</a>
+        &nbsp;|&nbsp;
+        <a href="../lab6/">Лабораторная работа №6</a>
+    </p>
+</div>
+</body>
+</html>
