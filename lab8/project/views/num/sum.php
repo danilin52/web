@@ -1,0 +1,2 @@
+<h1>Сумма чисел</h1>
+<p><?= htmlspecialchars((string)$n1, ENT_QUOTES, 'UTF-8') ?> + <?= htmlspecialchars((string)$n2, ENT_QUOTES, 'UTF-8') ?> + <?= htmlspecialchars((string)$n3, ENT_QUOTES, 'UTF-8') ?> = <b><?= htmlspecialchars((string)$sum, ENT_QUOTES, 'UTF-8') ?></b></p>

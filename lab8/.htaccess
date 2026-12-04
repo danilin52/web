@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /lab8/
+
+DirectoryIndex index.php
+
+# Статика из webroot отдаётся напрямую, всё остальное уходит в index.php
+RewriteCond %{REQUEST_URI} !^/lab8/project/webroot/
+RewriteCond %{REQUEST_URI} !^/lab8/index\\.php$
+RewriteRule .+ index.php [L]
