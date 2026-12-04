@@ -234,6 +234,13 @@ class NewsDB implements INewsDB, IteratorAggregate
         $link->appendChild($dom->createTextNode(self::RSS_LINK));
         $channel->appendChild($link);
 
+        // Обязательный элемент channel для валидного RSS 2.0
+        $channelDescription = $dom->createElement('description');
+        $channelDescription->appendChild(
+            $dom->createTextNode('Новостная лента учебного приложения')
+        );
+        $channel->appendChild($channelDescription);
+
         $newsItems = $this->getNews();
 
         if ($newsItems !== false) {
@@ -249,6 +256,13 @@ class NewsDB implements INewsDB, IteratorAggregate
                     $dom->createTextNode(self::RSS_LINK . '?id=' . (int)$news['id'])
                 );
                 $item->appendChild($itemLink);
+
+                $itemGuid = $dom->createElement('guid');
+                $itemGuid->appendChild(
+                    $dom->createTextNode(self::RSS_LINK . '?id=' . (int)$news['id'])
+                );
+                $itemGuid->setAttribute('isPermaLink', 'true');
+                $item->appendChild($itemGuid);
 
                 // Текст новости оборачиваем в CDATA.
                 // Если в тексте встречается ]]> , разбиваем его на несколько
