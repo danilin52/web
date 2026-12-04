@@ -46,3 +46,8 @@ jobs:
             **/.env
             **/.env.*
             **/README*
+            **/.gitignore
+            **/*.db
+            **/*.db-journal
+            **/*.sqlite
+            **/*.sqlite3

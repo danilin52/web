@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторная работа №3 — ООП и SQLite</title>
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f6fb;
+               color: #111827; margin: 0; padding: 40px 20px; }
+        .wrap { max-width: 900px; margin: 0 auto; background: #fff;
+                border: 1px solid #e5e7eb; border-radius: 14px; padding: 32px;
+                box-shadow: 0 10px 30px rgba(15,23,42,0.08); }
+        h1 { font-size: 24px; margin: 0 0 6px; }
+        h2 { font-size: 18px; margin: 28px 0 10px; }
+        p.sub { color: #6b7280; margin: 0 0 8px; font-size: 14px; }
+        p { margin: 8px 0; }
+        a { color: #3b5bdb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        ul { margin: 8px 0; padding-left: 22px; }
+        li { margin: 5px 0; }
+        .diagram { margin-top: 14px; padding: 14px; border: 1px solid #e5e7eb;
+                   border-radius: 10px; background: #fbfcff; }
+        .diagram img { display: block; max-width: 100%; margin: 0 auto; }
+        .footer { margin-top: 32px; padding-top: 16px;
+                  border-top: 1px solid #e5e7eb; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Лабораторная работа №3</h1>
+    <p class="sub">Использование ООП с базой данных SQLite</p>
+
+    <p>Новостная лента на PHP: класс <code>NewsDB</code> реализует интерфейс
+       <code>INewsDB</code> и хранит записи в базе данных SQLite.</p>
+
+    <h2>Приложение</h2>
+    <ul>
+        <li><a href="news/news.php">Открыть новостную ленту</a></li>
+        <li><a href="news/diagrams/news.svg">Диаграмма классов (SVG)</a></li>
+        <li><a href="https://github.com/danilin52/web/tree/main/lab3/news">Исходный код на GitHub</a></li>
+    </ul>
+
+    <h2>Что реализовано</h2>
+    <ul>
+        <li>класс <code>NewsDB</code> с методами <code>saveNews()</code>,
+            <code>getNews()</code> и <code>deleteNews()</code>;</li>
+        <li>автоматическое создание базы <code>news.db</code> и заполнение
+            справочника категорий;</li>
+        <li>добавление новости через форму с проверкой полей;</li>
+        <li>вывод всех новостей в обратном порядке, просмотр одной новости
+            и удаление по ссылке;</li>
+        <li>обработка ошибок: пустые поля, неверный или несуществующий id.</li>
+    </ul>
+
+    <h2>Диаграмма классов</h2>
+    <div class="diagram">
+        <a href="news/diagrams/news.svg">
+            <img src="news/diagrams/news.svg" alt="Диаграмма классов NewsDB, INewsDB и SQLite3">
+        </a>
+    </div>
+
+    <p class="footer"><a href="../">&larr; Все лабораторные работы</a></p>
+</div>
+</body>
+</html>
