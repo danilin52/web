@@ -3,3 +3,6 @@
 *.db-journal
 *.sqlite
 *.sqlite3
+
+# RSS-файл генерируется приложением
+rss.xml
