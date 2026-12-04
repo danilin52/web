@@ -179,7 +179,7 @@
                         </p>
                         <div class="actions">
                             <a class="btn" href="{/rss/channel/link}">Открыть новостную ленту</a>
-                            <a class="btn ghost" href="rss.xml">Исходный XML</a>
+                            <a class="btn ghost" href="rss.xml" download="rss.xml">Скачать XML</a>
                         </div>
                     </header>
 
