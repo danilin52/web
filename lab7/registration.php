@@ -13,19 +13,15 @@ $messageType = '';
 $token = bin2hex(random_bytes(8));
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $answer      = trim((string)($_POST['answer'] ?? ''));
-    $postedToken = (string)($_POST['token'] ?? '');
+    $answer = trim((string)($_POST['answer'] ?? ''));
+    $answer = strtoupper($answer);
 
-    $code       = (string)($_SESSION['captcha_code'] ?? '');
-    $savedToken = (string)($_SESSION['captcha_token'] ?? '');
-    $shown      = (bool)($_SESSION['captcha_shown'] ?? false);
+    $code  = (string)($_SESSION['captcha_code'] ?? '');
+    $shown = (bool)($_SESSION['captcha_shown'] ?? false);
 
-    if (!$shown || $savedToken === '' || $savedToken !== $postedToken) {
-        $message = 'Похоже, показ изображений отключён в браузере. Включите загрузку картинок и обновите страницу.';
+    if (!$shown || $code === '') {
+        $message = 'Похоже, показ изображений отключён в браузере или страница долго была открыта. Обновите страницу (F5) и попробуйте снова.';
         $messageType = 'warn';
-    } elseif ($code === '') {
-        $message = 'Проверочная строка не найдена. Обновите страницу и попробуйте снова.';
-        $messageType = 'error';
     } elseif ($answer === '') {
         $message = 'Введите строку, изображённую на картинке.';
         $messageType = 'error';
@@ -37,9 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $messageType = 'error';
     }
 
-    unset($_SESSION['captcha_code'], $_SESSION['captcha_token'], $_SESSION['captcha_shown']);
-} else {
-    unset($_SESSION['captcha_code'], $_SESSION['captcha_token'], $_SESSION['captcha_shown']);
+    // Код одноразовый: после проверки его больше нет
+    unset($_SESSION['captcha_code'], $_SESSION['captcha_shown']);
 }
 ?>
 <!DOCTYPE html>
@@ -80,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <form action="" method="post">
         <div class="captcha">
             <img src="noise-picture.php?t=<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>"
-                 alt="Проверочная картинка со строкой" width="210" height="39">
+                 alt="Проверочная картинка со строкой" width="420" height="78">
         </div>
         <input type="hidden" name="token" value="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
         <label for="answer">Введите строку, изображённую на картинке</label>

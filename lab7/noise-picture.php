@@ -32,7 +32,7 @@ if (is_dir($fontsDir)) {
     }
 }
 
-// Случайная строка 5–6 символов без похожих букв
+// Случайная строка 5–6 символов: только те, что сложно перепутать
 $alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 $length = random_int(5, 6);
 $code = '';
@@ -54,24 +54,30 @@ $palette = [
     [60, 20, 80],
 ];
 
+// Шаг между символами ~40 пт, но так, чтобы строка помещалась
+$step = 40;
+$maxStep = ($width - 60) / max(1, $length - 1);
+if ($maxStep < $step) {
+    $step = max(28, (int)$maxStep);
+}
+
 $x = 20;
-$baseY = max(30, (int)($height / 2) + 10);
-for ($i = 0; $i < strlen($code); $i++) {
-    $char = $code[$i];
-    $size = random_int(18, 30);
-    $angle = random_int(-25, 25);
-    $rgb = $palette[array_rand($palette)];
+$baseY = (int)round($height * 0.68);
+for ($i = 0, $n = strlen($code); $i < $n; $i++) {
+    $char  = $code[$i];
+    $size  = random_int(20, 28);
+    $angle = random_int(-12, 12);
+    $rgb   = $palette[array_rand($palette)];
     $color = imagecolorallocate($image, $rgb[0], $rgb[1], $rgb[2]);
 
     if ($fonts !== []) {
         $font = $fonts[array_rand($fonts)];
-        $charY = $baseY + random_int(-4, 6);
-        imagettftext($image, $size, $angle, $x, $charY, $color, $font, $char);
+        imagettftext($image, $size, $angle, $x, $baseY + random_int(-2, 3), $color, $font, $char);
     } else {
-        imagestring($image, 5, $x, $baseY - 25, $char, $color);
+        imagestring($image, 5, $x, $baseY - 12, $char, $color);
     }
 
-    $x += 40;
+    $x += $step;
 }
 
 header('Content-Type: image/jpeg');
