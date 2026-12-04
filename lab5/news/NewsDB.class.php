@@ -206,6 +206,14 @@ class NewsDB implements INewsDB, IteratorAggregate
         $dom->formatOutput = true;
         $dom->preserveWhiteSpace = false;
 
+        // Подключаем XSLT-оформление: RSS-ридеры его игнорируют,
+        // а браузеры показывают ленту в удобном для чтения виде.
+        $stylesheet = $dom->createProcessingInstruction(
+            'xml-stylesheet',
+            'type="text/xsl" href="rss.xsl"'
+        );
+        $dom->appendChild($stylesheet);
+
         // Корневой элемент rss с атрибутом version="2.0"
         $rss = $dom->createElement('rss');
         $rss = $dom->appendChild($rss);

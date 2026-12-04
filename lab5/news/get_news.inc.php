@@ -69,7 +69,7 @@ if ($newsItems === false) {
         $html .= '<time datetime="' . $isoDate . '">' . $datetime . '</time>';
         $html .= '<span class="actions">';
         $html .= '<a href="news.php?id=' . $id . '#news-' . $id . '">Подробнее</a>';
-        $html .= '<a class="delete" href="news.php?del_id=' . $id . '"'
+        $html .= '<a class="delete" href="news.php?del_id=' . $id . '" rel="nofollow"'
                . ' onclick="return confirm(\'Удалить эту новость?\');">Удалить</a>';
         $html .= '</span>';
         $html .= '</div>';
