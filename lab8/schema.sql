@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS page (
 	PRIMARY KEY (id)
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO page (id, title, text) VALUES
+INSERT IGNORE INTO page (id, title, text) VALUES
 	(1, 'Страница 1', 'Текст первой страницы'),
 	(2, 'Страница 2', 'Текст второй страницы'),
 	(3, 'Страница 3', 'Текст третьей страницы'),
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS pages (
 	PRIMARY KEY (id)
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO pages (id, title, text) VALUES
+INSERT IGNORE INTO pages (id, title, text) VALUES
 	(1, 'Первая статья', 'Содержимое первой статьи. Это текст из базы данных.'),
 	(2, 'Вторая статья', 'Содержимое второй статьи. Тоже читается из таблицы pages.'),
 	(3, 'Третья статья', 'Содержимое третьей статьи. Проверяем роутинг /page/:id.'),
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS products (
 	PRIMARY KEY (id)
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO products (id, name, price, quantity, description) VALUES
+INSERT IGNORE INTO products (id, name, price, quantity, description) VALUES
 	(1, 'product1', 100, 5, 'Первый продукт из базы данных'),
 	(2, 'product2', 200, 6, 'Второй продукт из базы данных'),
 	(3, 'product3', 300, 7, 'Третий продукт из базы данных'),

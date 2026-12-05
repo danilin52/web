@@ -2,6 +2,7 @@
 	namespace Project\Controllers;
 	use \Core\Controller;
 	use \Project\Models\Page as PageModel;
+	use \Project\Models\Pages as PagesModel;
 
 	class PageController extends Controller
 	{
@@ -45,7 +46,7 @@
 		public function one($params)
 		{
 			$id = (int)($params['id'] ?? 0);
-			$page = (new PageModel)->getById($id);
+			$page = (new PagesModel)->getById($id);
 
 			if (!$page) {
 				$this->title = 'Страница не найдена';
@@ -66,7 +67,7 @@
 
 			return $this->render('page/all', [
 				'h1'    => $this->title,
-				'pages' => (new PageModel)->getAll(),
+				'pages' => (new PagesModel)->getAll(),
 			]);
 		}
 	}

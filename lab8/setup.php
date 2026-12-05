@@ -27,10 +27,13 @@ mysqli_set_charset($link, 'utf8mb4');
 
 $sql = file_get_contents(__DIR__ . '/schema.sql');
 
+// Убираем строки-комментарии, чтобы они не приклеивались к первому запросу.
+$sql = preg_replace('/^\s*--.*$/m', '', $sql);
+
 $statements = array_filter(array_map('trim', explode(';', $sql)));
 
 foreach ($statements as $statement) {
-	if ($statement === '' || strpos($statement, '--') === 0) {
+	if ($statement === '') {
 		continue;
 	}
 
