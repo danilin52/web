@@ -2,11 +2,11 @@
 skinparam classAttributeIconSize 0
 
 abstract class AbstractUser {
-  + (abstract) showInfo(): void
+  + showInfo(): void
 }
 
 class User {
-  + (static) int $count
+  + static int $count
   + string $name
   + string $login
   - string $password
@@ -16,7 +16,7 @@ class User {
 }
 
 class SuperUser {
-  + (static) int $count
+  + static int $count
   + string $role
   + __construct(name, login, password, role)
   + showInfo(): void
