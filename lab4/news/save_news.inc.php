@@ -12,6 +12,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     return;
 }
 
+$form = [
+    'title'       => (string)($_POST['title'] ?? ''),
+    'category'    => (string)($_POST['category'] ?? ''),
+    'description' => (string)($_POST['description'] ?? ''),
+    'source'      => (string)($_POST['source'] ?? ''),
+];
+
 $title       = trim(strip_tags((string)($_POST['title'] ?? '')));
 $description = trim(strip_tags((string)($_POST['description'] ?? '')));
 $source      = trim(strip_tags((string)($_POST['source'] ?? '')));

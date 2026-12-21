@@ -9,12 +9,13 @@ session_start();
 
 $message = '';
 $messageType = '';
+$enteredAnswer = '';
 
 $token = bin2hex(random_bytes(8));
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $answer = trim((string)($_POST['answer'] ?? ''));
-    $answer = strtoupper($answer);
+    $enteredAnswer = (string)($_POST['answer'] ?? '');
+    $answer = strtoupper(trim($enteredAnswer));
 
     $code  = (string)($_SESSION['captcha_code'] ?? '');
     $shown = (bool)($_SESSION['captcha_shown'] ?? false);
@@ -28,6 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (strcasecmp($answer, $code) === 0) {
         $message = 'Проверка пройдена: строка введена верно.';
         $messageType = 'success';
+        $enteredAnswer = '';
     } else {
         $message = 'Неверно: строка не совпадает с изображённой на картинке.';
         $messageType = 'error';
@@ -80,6 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="hidden" name="token" value="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
         <label for="answer">Введите строку, изображённую на картинке</label>
         <input type="text" id="answer" name="answer" size="6" maxlength="6"
+               value="<?= htmlspecialchars($enteredAnswer, ENT_QUOTES, 'UTF-8') ?>"
                autocomplete="off" spellcheck="false">
         <button type="submit">Подтвердить</button>
     </form>
