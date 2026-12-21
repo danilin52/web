@@ -43,17 +43,19 @@ class UsersDecorator extends DecoratorFactory
             }, '');
     }
 
-    /**
-     * Markdown-представление списка пользователей.
-     *
-     * @return string
-     */
-    public function md() : string
+    // Новый метод для Markdown
+    public function bodyMd() : string
     {
+        $counter = 1;
         return $this->collection_render(
-            function($item){
+            function($item) use (&$counter) {
                 $decorated_item = new UserDecorator($item);
-                return $decorated_item->md();
-            }, "\n");
+                return "## " . $counter++ . ". " . $decorated_item->title() . "\n\n" .
+                       "- **Email:** `" . $item->email . "`\n" .
+                       "- **Имя:** " . ($item->first_name ?? 'Не указано') . "\n" .
+                       "- **Фамилия:** " . ($item->last_name ?? 'Не указано');
+            },
+            "\n\n---\n\n"
+        );
     }
 }

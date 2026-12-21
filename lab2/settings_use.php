@@ -1,14 +1,33 @@
 <?php
+declare(strict_types=1);
+
+
 spl_autoload_register();
 
 use Singleton\Settings;
 
-$settings = Settings::get();
+// Settings::get()->items_per_page = 20;
+// echo Settings::get()->items_per_page; // 20
 
-$settings->items_per_page = 20;       // числовое значение
-$settings->site_name      = 'MySite'; // строковое значение
-$settings->debug_mode     = true;     // логическое значение
+Settings::get()->max_connections = 100;
+Settings::get()->database_name = 'lab2_Database';
+Settings::get()->is_maintenance = false;
 
-echo 'items_per_page: ' . $settings->items_per_page . '<br />';
-echo 'site_name: '      . $settings->site_name      . '<br />';
-echo 'debug_mode: '     . ($settings->debug_mode ? 'true' : 'false') . '<br />';
+echo "<p><strong>Числовое значение:</strong> Максимум подключений = " . Settings::get()->max_connections . "</p>";
+echo "<p><strong>Строковое значение:</strong> База данных = " . Settings::get()->database_name . "</p>";
+echo "<p><strong>Логическое значение:</strong> Режим обслуживания = " . (Settings::get()->is_maintenance ? 'true' : 'false') . "</p>";
+
+echo "<hr>";
+echo "<h3>Проверка работы паттерна</h3>";
+
+$settings1 = Settings::get();
+$settings2 = Settings::get();
+
+echo '<p>$settings1 = Settings::get();</p>';
+echo '<p>$settings2 = Settings::get();</p>';
+echo '<p>$settings1 === $settings2 ? \'Да\' : \'Нет\';</p>';
+
+echo "<p>Первый экземпляр и второй экземпляр - это один и тот же объект? <strong>" . 
+     ($settings1 === $settings2 ? 'Да' : 'Нет') . "</strong></p>";
+echo "<p>Значение из первого экземпляра: " . $settings1->database_name . "</p>";
+echo "<p>Значение из второго экземпляра: " . $settings2->database_name . "</p>";

@@ -5,33 +5,38 @@ class Users extends Collection
 {
     public function __construct(public ?array $users = null)
     {
-        $this->users ??= [
+        $users ??= [
             new User(
                  'dmitry.koterov@gmail.com',
-                 'password',
+                 'password1',
                  'Дмитрий',
                  'Котеров'),
             new User(
                  'igorsimdyanov@gmail.com',
-                 'password',
+                 'password2',
                  'Игорь',
                  'Симдянов'),
             new User(
-                 'ivan.petrov@gmail.com',
-                 'password',
+                 'ivanov@sample.sample',
+                 'password3',
                  'Иван',
+                 'Иванов'),
+            new User(
+                 'petrov@sample.sample',
+                 'password4',
+                 'Пётр',
                  'Петров'),
             new User(
-                 'anna.sidorova@gmail.com',
-                 'password',
-                 'Анна',
-                 'Сидорова'),
+                 'stepin@sample.sample',
+                 'password5',
+                 'Степан',
+                 'Стёпин'),
             new User(
-                 'petr.smirnov@gmail.com',
-                 'password',
-                 'Пётр',
-                 'Смирнов')
+                 'egorov@sample.sample',
+                 'password6',
+                 'Егор',
+                 'Егоров')
         ];
-        parent::__construct($this->users);
+        parent::__construct($users);
     }
 }

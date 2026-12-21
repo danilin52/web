@@ -1,34 +1,18 @@
 @startuml class-diagram
-  package controllers as controllers {
-    class "Controller" as controllers_Controller {
-      +path : string
-      +router : Router
-      +model : object
-      +__construct(path)
-      +render()
-    }
-    class "Router" as controllers_Router {
-      +model : string
-      +ext : ?string
-      +id : ?int
-      {static} +parse(path)
-      -__construct(model, ext, id)
-    }
-  }
   package decorators as decorators {
-    class "DecoratorFactory" as decorators_DecoratorFactory {
-      {static} +create(class, model)
-      {abstract} +title()
-      {abstract} +body()
-      {abstract} +items()
-    }
     class "UserDecorator" as decorators_UserDecorator {
       +user : 
       +__construct(user)
       +title()
       +body()
       +items()
-      +md()
+      +bodyMd()
+    }
+    class "DecoratorFactory" as decorators_DecoratorFactory {
+      {static} +create(class, model)
+      {abstract} +title()
+      {abstract} +body()
+      {abstract} +items()
     }
     class "UsersDecorator" as decorators_UsersDecorator {
       +users : 
@@ -37,7 +21,56 @@
       +collection_render(call, separator)
       +body()
       +items()
-      +md()
+      +bodyMd()
+    }
+  }
+  package views as views {
+    class "HtmlView" as views_HtmlView {
+      #replacements : 
+      +__construct(decorator)
+      +render()
+    }
+    class "UsersMdView" as views_UsersMdView {
+    }
+    class "RssView" as views_RssView {
+      #replacements : 
+      +__construct(decorator)
+      +render()
+    }
+    class "UserHtmlView" as views_UserHtmlView {
+    }
+    class "UsersHtmlView" as views_UsersHtmlView {
+    }
+    class "UsersRssView" as views_UsersRssView {
+    }
+    class "UserMdView" as views_UserMdView {
+    }
+    class "UserRssView" as views_UserRssView {
+    }
+    class "ViewFactory" as views_ViewFactory {
+      {abstract} +render()
+      {static} +create(type, class, decorator)
+    }
+    class "MdView" as views_MdView {
+      #replacements : 
+      +__construct(decorator)
+      +render()
+    }
+  }
+  package controllers as controllers {
+    class "Router" as controllers_Router {
+      +model : string
+      +ext : ?string
+      +id : ?int
+      {static} +parse(path)
+      -__construct(model, ext, id)
+    }
+    class "Controller" as controllers_Controller {
+      +path : string
+      +router : Router
+      +model : object
+      +__construct(path)
+      +render()
     }
   }
   package models as models {
@@ -54,39 +87,6 @@
       +__construct(users)
     }
   }
-  package views as views {
-    class "HtmlView" as views_HtmlView {
-      #replacements : 
-      +__construct(decorator)
-      +render()
-    }
-    class "MarkdownView" as views_MarkdownView {
-      #replacements : 
-      +__construct(decorator)
-      +render()
-    }
-    class "RssView" as views_RssView {
-      #replacements : 
-      +__construct(decorator)
-      +render()
-    }
-    class "UserHtmlView" as views_UserHtmlView {
-    }
-    class "UserMarkdownView" as views_UserMarkdownView {
-    }
-    class "UserRssView" as views_UserRssView {
-    }
-    class "UsersHtmlView" as views_UsersHtmlView {
-    }
-    class "UsersMarkdownView" as views_UsersMarkdownView {
-    }
-    class "UsersRssView" as views_UsersRssView {
-    }
-    class "ViewFactory" as views_ViewFactory {
-      {abstract} +render()
-      {static} +create(type, class, decorator)
-    }
-  }
   controllers_Controller ..> controllers_Router
   controllers_Controller ..> decorators_DecoratorFactory
   controllers_Controller ..> views_ViewFactory
@@ -99,13 +99,13 @@
   models_Users ..> models_User
   views_HtmlView <|-- views_UserHtmlView
   views_HtmlView <|-- views_UsersHtmlView
-  views_MarkdownView <|-- views_UserMarkdownView
-  views_MarkdownView <|-- views_UsersMarkdownView
+  views_MdView <|-- views_UserMdView
+  views_MdView <|-- views_UsersMdView
   views_RssView <|-- views_UserRssView
   views_RssView <|-- views_UsersRssView
   views_ViewFactory ..> decorators_DecoratorFactory
   views_ViewFactory ..> views_ViewFactory
   views_ViewFactory <|-- views_HtmlView
-  views_ViewFactory <|-- views_MarkdownView
+  views_ViewFactory <|-- views_MdView
   views_ViewFactory <|-- views_RssView
 @enduml

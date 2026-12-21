@@ -4,21 +4,15 @@
     {abstract} +render()
   }
   package models as models {
-    class "Collection" as models_Collection {
-      +collection : ?array
-      +__construct(collection)
-      +renders()
+    class "Pages" as models_Pages {
+      +pages : ?array
+      +__construct(pages)
       +render()
     }
     class "Page" as models_Page {
       +title : string
       +content : string
       +__construct(title, content)
-      +render()
-    }
-    class "Pages" as models_Pages {
-      +pages : ?array
-      +__construct(pages)
       +render()
     }
     class "User" as models_User {
@@ -32,6 +26,12 @@
     class "Users" as models_Users {
       +users : ?array
       +__construct(users)
+    }
+    class "Collection" as models_Collection {
+      +collection : ?array
+      +__construct(collection)
+      +renders()
+      +render()
     }
   }
   Router <|-- models_Collection

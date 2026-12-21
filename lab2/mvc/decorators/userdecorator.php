@@ -38,17 +38,15 @@ class UserDecorator extends DecoratorFactory
                '</item>';
     }
 
-    /**
-     * Markdown-представление пользователя в виде пункта списка.
-     *
-     * @return string
-     */
-    public function md() : string
+    // Новый метод для Markdown
+    public function bodyMd() : string
     {
         return sprintf(
-            '- **%s** (%s)',
+            "**%s**\n\n- Email: `%s`\n- Имя: %s\n- Фамилия: %s",
             $this->title(),
-            $this->user->email
+            $this->user->email,
+            $this->user->first_name ?? 'Не указано',
+            $this->user->last_name ?? 'Не указано'
         );
     }
 }

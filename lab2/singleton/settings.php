@@ -8,7 +8,7 @@ final class Settings
 
     private function __construct()
     {
-        $this->_settings = [];
+        $_settings = [];
     }
 
     private function __clone() {}
