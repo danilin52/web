@@ -15,6 +15,7 @@
         a:hover { text-decoration: underline; }
         img { max-width: 100%; border: 1px solid #e5e5e5;
               border-radius: 8px; margin: 6px 0; }
+        .diagram-links { font-size: 14px; margin: 6px 0 0; }
     </style>
 </head>
 <body>
@@ -27,16 +28,23 @@
         <li><a href="settings_use.php">Singleton — Settings</a></li>
         <li><a href="factory_use.php">Factory Method — 5 пользователей</a></li>
         <li><a href="mvc_use.php">MVC — MarkdownView</a></li>
+        <li><a href="diagrams.html">Страница с диаграммами классов (PlantUML + PNG)</a></li>
     </ul>
 
     <h2>Диаграмма Singleton</h2>
-    <a href="diagrams/singleton.svg"><img src="diagrams/singleton.svg" alt="Singleton"></a>
+    <a href="diagrams/singleton.png"><img src="diagrams/singleton.png" alt="Диаграмма классов Singleton"
+       onerror="this.src='diagrams/singleton.svg'; this.onerror=null;"></a>
+    <p class="diagram-links"><a href="diagrams/singleton.puml">Код диаграммы (PlantUML)</a></p>
 
     <h2>Диаграмма Factory Method</h2>
-    <a href="diagrams/factory.svg"><img src="diagrams/factory.svg" alt="Factory"></a>
+    <a href="diagrams/factory.png"><img src="diagrams/factory.png" alt="Диаграмма классов Factory Method"
+       onerror="this.src='diagrams/factory.svg'; this.onerror=null;"></a>
+    <p class="diagram-links"><a href="diagrams/factory.puml">Код диаграммы (PlantUML)</a></p>
 
     <h2>Диаграмма MVC</h2>
-    <a href="diagrams/mvc.svg"><img src="diagrams/mvc.svg" alt="MVC"></a>
+    <a href="diagrams/mvc.png"><img src="diagrams/mvc.png" alt="Диаграмма классов MVC"
+       onerror="this.src='diagrams/mvc.svg'; this.onerror=null;"></a>
+    <p class="diagram-links"><a href="diagrams/mvc.puml">Код диаграммы (PlantUML)</a></p>
 </div>
 </body>
 </html>
